@@ -1,0 +1,275 @@
+:root {
+    --base-color: rgb(255, 255, 255);
+    --base-color-littleOP: rgba(255, 255, 255, 0.1);
+    --other-base-color: rgba(0, 0, 0);
+    --other-base-color-halfOP: rgba(0, 0, 0, 0.5);
+    --slide2-shadow: rgba(0, 0, 0, 0.7);
+    --base-background: rgba(255, 255, 255, 0.3);
+    --other-base-background: rgb(0, 0, 0, 0.33);
+    --text-color: rgb(28, 28, 28);
+    --primary-color: rgb(62, 89, 153);
+    --variant-color1: rgba(168, 191, 255, 1.00);
+    --variant-color2: rgba(208, 219, 252, 1.00);
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    user-select: none;
+}
+
+.darkmode {
+    --base-color: rgb(0, 0, 0);
+    --base-color-littleOP: rgba(0, 0, 0, 0.1);
+    --other-base-color: rgba(255, 255, 255);
+    --other-base-color-halfOP: rgba(255, 255, 255, 0.5);
+    --slide2-shadow: rgba(255, 255, 255, 0.4);
+    --base-background: rgb(0, 0, 0, 0.3);
+    --other-base-background: rgba(255, 255, 255, 0.33);
+    --text-color: rgb(254, 254, 254);
+    --primary-color: rgb(170, 203, 255);
+    --variant-color1: rgb(30, 64, 89);
+    --variant-color2: rgb(25, 31, 47);
+    background-color: rgb(44, 44, 44);
+    background-image: url(@/assets/picture/mainbg1.png);
+    background-size: cover;
+    /* 给浏览器背景变成黑色 */
+}
+
+a {
+    text-decoration: none;
+}
+
+.router-link-active {
+    text-decoration: none;
+}
+
+.lightmode {
+    background-color: #fff;
+    background-image: url(@/assets/picture/mainbg2.png);
+    background-size: cover;
+}
+
+@font-face {
+    font-family: '优设标题黑';
+    src: url('../font/YouSheBiaoTiHei-2.ttf');
+}
+
+.theme-switch {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    background-color: var(--base-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0px;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.background-video-switch {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    background-color: var(--base-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0px;
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.terminal-btn {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    background-color: var(--base-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0px;
+    position: fixed;
+    top: 160px;
+    right: 20px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.logout-btn {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    background-color: var(--base-background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0px;
+    position: fixed;
+    top: 230px;
+    right: 20px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    /* 水平居中 */
+    align-items: center;
+    /* 垂直居中 */
+    height: 100vh;
+    /* 设置高度为整个视口高度 */
+    margin: 0;
+    /* 去掉默认外边距 */
+}
+
+/* 设置视频背景 */
+.background-video {
+    position: fixed;
+    /* 固定定位 */
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 保持视频宽高比例，自动填满视口 */
+    z-index: -1;
+    /* 设置在内容区域的后面 */
+    transition: all ease 0.3s;
+}
+
+/* 过渡动画 */
+.fade-enter-active,
+.fade-leave-active {
+    transition: all 0.8s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+.mainBox {
+    position: fixed;
+    border-radius: 20px;
+    /* 圆角 */
+    overflow: hidden;
+    width: 85%;
+    height: 85%;
+    display: flex;
+    flex-direction: column;
+    /* 主轴垂直排列 */
+    background-color: var(--base-background);
+    backdrop-filter: blur(15px);
+    /* 高斯模糊 */
+    box-shadow: var(--other-base-background) 0px 15px 70px 10px;
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 导航栏 */
+.navbar {
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* 可选，确保 navbar 自身居中 */
+    position: relative;
+    /* 新增：确保子元素绝对定位相对于 .navbar */
+}
+
+
+#nav {
+    padding-left: 20px;
+    padding-right: 20px;
+    position: relative;
+    border: none;
+    border-radius: 10em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    background: var(--base-background);
+    box-shadow: var(--slide2-shadow) 0px 3px 8px;
+}
+
+#nav li a {
+    position: relative;
+    padding: 15px 50px;
+    font: 500 24px '优设标题黑';
+    border: none;
+    outline: none;
+    color: var(--primary-color);
+    display: inline-block;
+    z-index: 3;
+    text-decoration: none;
+}
+
+.slide1,
+.slide2 {
+    position: absolute;
+    display: inline-block;
+    height: 50px;
+    border-radius: 10em;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1.05);
+}
+
+.slide1 {
+    background-color: var(--variant-color1);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    z-index: 2;
+}
+
+.slide2 {
+    opacity: 0;
+    background-color: var(--variant-color2);
+    box-shadow: var(--slide2-shadow) 0px 22px 70px 4px;
+    z-index: 1;
+}
+
+.squeeze {
+    transform: scale(0.9);
+}
+
+
+/* 内容区域部分 */
+.main-content {
+    display: flex;
+    flex: 1;
+    /* 自动填充剩余空间 */
+}
+
+/* 左侧歌单杂项区域 */
+.sidebar {
+    width: 20%;
+    /* 宽度为总宽度的 20% */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 中间主要内容区域 */
+.content {
+    flex: 1;
+    /* 自动填充侧边栏剩余空间 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+}
+
+/* 底部播放器 */
+.footer {
+    height: 10%;
+    /* 底部区域占页面高度的 10% */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

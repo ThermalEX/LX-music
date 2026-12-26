@@ -1,0 +1,165 @@
+@font-face {
+    font-family: dogica;
+    src: url(../font/dogica.ttf);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+.page404content {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg404 {
+    position: fixed;
+    /* 固定定位 */
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 保持视频宽高比例，自动填满视口 */
+    z-index: -1;
+    /* 设置在内容区域的后面 */
+    transition: all ease 0.3s;
+}
+
+.astronaut {
+    transform: rotate(0deg) translate(0, -18%);
+    animation-name: PAnimation;
+    animation-direction: alternate;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-duration: 3s;
+
+    &:hover {
+        animation-duration: 0.5s;
+    }
+}
+
+.page-404 {
+    width: 40vw;
+    font-family: dogica;
+    z-index: 1;
+
+    h1 {
+        font-size: 5vw;
+        margin-bottom: 30px;
+    }
+
+    p {
+        font-size: 1vw;
+        margin: 10px 0;
+        line-height: 2vw;
+    }
+
+    .btn {
+        width: 10vw;
+        height: 50px;
+        border-radius: 30px;
+        margin-top: 10px;
+        margin-left: 20px;
+        cursor: pointer;
+        transition: 0.3s;
+        background-color: #fff;
+        color: #000;
+        border: 2px solid #000;
+        font-size: 1vw;
+
+        &:hover {
+            background-color: #000;
+            color: #fff;
+            box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
+        }
+    }
+
+    .go-login {
+        background-color: #105284;
+        color: #fff;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    .page404content {
+        position: relative;
+        display: flex;
+
+        .astronaut {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+        }
+
+        .page-404 {
+            width: 40vw;
+            position: absolute;
+            left: 10%;
+            top: 40%;
+            transform: translateY(-50%);
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    .page404content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        .page-404 {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10vh;
+
+            h1 {
+                font-size: 10vw;
+                margin-bottom: 30px;
+            }
+
+            p {
+                font-size: 3vw;
+                line-height: 6vw;
+            }
+
+            .info {
+                display: none;
+            }
+
+            .btn {
+                width: 30vw;
+            }
+        }
+    }
+
+    .astronaut {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+
+        .astronaut-img {
+            width: 70%;
+            height: 80%;
+            transform: translateY(40%);
+        }
+    }
+}
+
+@keyframes PAnimation {
+    0% {
+        transform: rotate(0deg) translate(0, -15%);
+    }
+
+    100% {
+        transform: rotate(10deg) translate(0, -18%);
+    }
+}
